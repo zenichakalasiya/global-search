@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   ServiceOps Global Search
+   Styled strictly per UI-STYLE-GUIDE.md — Tailwind v4, arbitrary hex, Inter,
+   lucide-react. No token layer: the guide uses literal hex across ~30k usages
+   and asks that we match, not invent.
+   ========================================================================== */
+
+@font-face {
+  font-family: "InterFallback";
+  src: local("Inter"), local("Segoe UI Variable Text"), local("Segoe UI");
+}
+
+html {
+  font-family: Inter, InterFallback, "Segoe UI Variable Text", "Segoe UI",
+    system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f7f9fc;              /* §1.4 page background */
+  color: #364658;                   /* §1.1 primary text */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* §18.1 — Tailwind v4 preflight sets cursor:default on buttons */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+/* §17.5 — scrollbars: transparent until hovered, gutter reserved */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+*:hover {
+  scrollbar-color: #cbd5e1 transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: transparent; border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+*:hover::-webkit-scrollbar-thumb { background: #cbd5e1; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:active { background: #94a3b8; background-clip: content-box; }
+
+/* cmdk resets — we own all visuals */
+[cmdk-root] { width: 100%; }
+[cmdk-list] { overflow: hidden auto; }
+[cmdk-item] { cursor: pointer; user-select: none; }
+[cmdk-item][data-disabled="true"] { pointer-events: none; opacity: .5; }
+
+/* The palette animates in once; respects reduced motion */
+@keyframes so-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+.so-pop { animation: so-pop .12s ease-out; }
+@keyframes so-fade { from { opacity: 0 } to { opacity: 1 } }
+.so-fade { animation: so-fade .1s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
